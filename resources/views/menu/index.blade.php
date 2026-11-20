@@ -6,17 +6,15 @@
 </head>
 <body>
 
-  <header>
-    <h1>Buku Menu Restoran</h1>
-    <nav>
-      <a href="/menu">Daftar Menu</a>
-      <a href="/menu/tambah">Tambah Menu</a>
-    </nav>
-  </header>
+  @include('menu.header')
 
   <main>
     <h2>Daftar Menu</h2>
     <p>Ini adalah daftar menu makanan dan minuman</p>
+
+    @if (session('sukses'))
+      <div class="pesan-sukses">{{ session('sukses') }}</div>
+    @endif
 
     <table border="1">
       <tr>
@@ -38,12 +36,16 @@
         <td>{{ $menu->halal }}</td>
         <td>{{ $menu->alergen }}</td>
         <td>
-          <form action="{{ url('/menu/'.$menu->id) }}" method="POST" style="display:inline;"
-                onsubmit="return confirm('Yakin mau hapus menu ini?');">
-            @csrf
-            @method('DELETE')
-            <button type="submit">Hapus</button>
-          </form>
+          <a class="btn-ubah" href="/menu/{{ $menu->id }}/edit">Ubah</a>
+
+          @if (auth()->user()->role == 'admin')
+            <form action="/menu/{{ $menu->id }}" method="POST" style="display:inline;"
+                  onsubmit="return confirm('Yakin mau hapus menu ini?');">
+              @csrf
+              @method('DELETE')
+              <button type="submit" class="btn-hapus">Hapus</button>
+            </form>
+          @endif
         </td>
       </tr>
       @endforeach
