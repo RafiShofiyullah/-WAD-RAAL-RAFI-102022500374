@@ -74,6 +74,8 @@ label {
 }
 
 input[type="text"],
+input[type="email"],
+input[type="password"],
 textarea {
   width: 100%;
   padding: 6px;
@@ -101,6 +103,69 @@ button:hover {
   display: inline-block;
   margin-top: 15px;
   color: #4a4a4a;
+}
+
+.user-info {
+  color: white;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.user-info button {
+  margin-top: 0;
+  padding: 4px 12px;
+  background-color: transparent;
+  border: 1px solid white;
+}
+
+.user-info button:hover {
+  background-color: white;
+  color: #4a4a4a;
+}
+
+.btn-ubah {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: #2e7d32;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.btn-hapus {
+  background-color: #c62828;
+  margin-top: 0;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.btn-hapus:hover {
+  background-color: #8e0000;
+}
+
+.pesan-sukses {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.pesan-error {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.kotak-login {
+  max-width: 360px;
+  margin: 60px auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 6px;
 }
 
 footer {
